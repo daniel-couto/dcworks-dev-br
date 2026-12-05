@@ -1,0 +1,13 @@
+{
+  "name": "dcworks-dev-br",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:public": "node scripts/build.mjs --public",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

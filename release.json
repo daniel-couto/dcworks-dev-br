@@ -1,0 +1,9 @@
+{
+  "version": "0.3.0",
+  "packagedAt": "2026-11-22",
+  "bytes": 121043315,
+  "notes": "Original WinUI preview. Predates installed updates from 2026-11-30. Proposed license awaits confirmation.",
+  "file": "ASNO-0.3.0-winui-windows-x64-preview.zip",
+  "publicApproved": false,
+  "sha256": "ea1ea080fd98107702308fd696525fa3c42fe97ba2041730ef20a7a811d30633"
+}
