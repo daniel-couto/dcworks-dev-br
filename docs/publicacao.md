@@ -37,3 +37,14 @@ Workflow de publicação aprovado para o commit `354d7da67e5c98c8561f10e23a7c0d4
 O Pages informou o endereço herdado `http://www.danielcouto.me/dcworks-dev-br/`, ainda sem domínio próprio nem HTTPS imposto neste projeto. A publicação no domínio final permanece pendente de verificação de titularidade.
 
 O proprietário obteve o desafio TXT em suas configurações do GitHub. A consulta pública ao nome `_github-pages-challenge-daniel-couto.danielcouto.dev.br` retornou NXDOMAIN nos resolvedores Google e Cloudflare; o registro precisa ser cadastrado no DNS antes de clicar Verify. Nenhum DNS foi alterado pelo agente.
+
+
+## Domínio recuperado e publicação concluída
+
+Após o proprietário salvar o TXT no Registro.br e verificar o domínio no GitHub, a API passou a aceitar a associação de `danielcouto.dev.br` a este repositório (HTTP 204). O estado retornado foi `protected_domain_state: verified`, com certificado aprovado para o domínio e `www`. HTTPS obrigatório ativado com sucesso.
+
+Republicação aprovada: https://github.com/daniel-couto/dcworks-dev-br/actions/runs/47501346944.
+
+Verificações externas: domínio principal responde 200 com o conteúdo correto; `www` redireciona ao principal por HTTPS; HTTP redireciona a HTTPS. CSS e JavaScript coincidem com o build após normalização de finais de linha e BOM entre Windows e Linux; imagem coincide por SHA-256 binário. Download do Asno continua explicitamente em preparação.
+
+O conteúdo de apostas observado anteriormente é compatível com uma associação indevida em Pages enquanto o DNS permanecia apontado ao serviço sem domínio verificado. Não foi realizada perícia das contas nem demonstrado acesso indevido ao Registro.br. A associação antiga foi liberada e o domínio está protegido pela verificação da conta. Manter o TXT publicado para preservar a verificação. Nenhuma configuração do danielcouto.me foi alterada.
