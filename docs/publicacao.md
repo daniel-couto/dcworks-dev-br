@@ -29,3 +29,11 @@ Não alterar o Pages de `daniel-couto/daniel-couto.github.io`: ele mantém o dom
 - Dependências externas de runtime: nenhuma. Actions oficiais fixadas em commits.
 
 Estado do deploy e verificações HTTP remotas serão registrados após a execução do workflow.
+
+## Deploy concluído
+
+Workflow de publicação aprovado para o commit `354d7da67e5c98c8561f10e23a7c0d4a1d5288ec`: https://github.com/daniel-couto/dcworks-dev-br/actions/runs/47500612229.
+
+O Pages informou o endereço herdado `http://www.danielcouto.me/dcworks-dev-br/`, ainda sem domínio próprio nem HTTPS imposto neste projeto. A publicação no domínio final permanece pendente de verificação de titularidade.
+
+O proprietário obteve o desafio TXT em suas configurações do GitHub. A consulta pública ao nome `_github-pages-challenge-daniel-couto.danielcouto.dev.br` retornou NXDOMAIN nos resolvedores Google e Cloudflare; o registro precisa ser cadastrado no DNS antes de clicar Verify. Nenhum DNS foi alterado pelo agente.
