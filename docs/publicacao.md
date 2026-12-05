@@ -48,3 +48,8 @@ Republicação aprovada: https://github.com/daniel-couto/dcworks-dev-br/actions/
 Verificações externas: domínio principal responde 200 com o conteúdo correto; `www` redireciona ao principal por HTTPS; HTTP redireciona a HTTPS. CSS e JavaScript coincidem com o build após normalização de finais de linha e BOM entre Windows e Linux; imagem coincide por SHA-256 binário. Download do Asno continua explicitamente em preparação.
 
 O conteúdo de apostas observado anteriormente é compatível com uma associação indevida em Pages enquanto o DNS permanecia apontado ao serviço sem domínio verificado. Não foi realizada perícia das contas nem demonstrado acesso indevido ao Registro.br. A associação antiga foi liberada e o domínio está protegido pela verificação da conta. Manter o TXT publicado para preservar a verificação. Nenhuma configuração do danielcouto.me foi alterada.
+
+
+## Real Price no mostruário
+
+Em 05/12/2026, o proprietário solicitou incluir o Real Price, cujo desenvolvimento será realizado separadamente. Adicionado ao catálogo como em desenvolvimento, com disponibilidade em breve. Funcionalidades, plataforma e datas não foram presumidas; nenhum link de acesso ou download foi inventado. O catálogo passa a indicar dois aplicativos. O Asno e sua demonstração foram preservados.
