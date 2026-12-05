@@ -2,3 +2,5 @@ node_modules/
 dist/
 artifacts/
 downloads/*.zip
+
+.site-build-*/

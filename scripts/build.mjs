@@ -1,13 +1,22 @@
-import { cp, mkdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
 import { root, check } from './check.mjs';
-const release = await check();
-if (process.argv.includes('--public') && !release.publicApproved) {
-  throw new Error('Public distribution is not approved: review license, package contents, outdated binaries and download hosting first. Local build remains available.');
-}
+await check();
 const output = resolve(root, 'dist');
-await mkdir(output, {recursive: true});
-for (const name of ['index.html', 'styles.css', 'app.js', 'assets', 'downloads', '_headers']) {
-  await cp(resolve(root, name), resolve(output, name), {recursive: true});
+const staging = await mkdtemp(join(root, '.site-build-'));
+try {
+  // An explicit allowlist prevents local ZIPs, credentials, docs and logs from being published.
+  for (const name of ['index.html', 'styles.css', 'app.js', 'assets/favicon.svg', 'assets/asno-mark.jpg']) {
+    await mkdir(resolve(staging, name, '..'), {recursive: true});
+    await cp(resolve(root, name), resolve(staging, name));
+  }
+  await writeFile(join(staging, '.nojekyll'), '');
+  await check({directory: staging});
+  // Only the fixed generated directory inside this checkout may be replaced.
+  if (output !== join(root, 'dist')) throw new Error('Invalid output path');
+  await rm(output, {recursive: true, force: true});
+  await rename(staging, output);
+  console.log(`Public static site built at ${output}; no application downloads included.`);
+} finally {
+  await rm(staging, {recursive: true, force: true});
 }
-console.log(`Local review build: ${output}. Not published.`);

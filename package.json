@@ -7,7 +7,11 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "build:public": "node scripts/build.mjs --public",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "check:archive": "node scripts/check.mjs --archive",
+    "test": "node --test scripts/publication.test.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

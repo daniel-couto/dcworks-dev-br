@@ -1,36 +1,35 @@
 # DC Works — aplicativos
 
-Vitrine local do .dev.br, criada em 05/12/2026 em `D:\dev\dcworks-dev-br`.
+Site de aplicativos de Daniel Couto, com identidade baseada no novo danielcouto.me.
 
-## Executar
+## Desenvolvimento
 
-Node 22 ou superior; nenhuma dependência externa.
+Node 22 ou superior, sem dependências externas.
 
-- `npm run dev`: prévia em http://127.0.0.1:4180.
-- `npm run check`: verifica links, âncoras, tamanho e SHA-256 do ZIP.
-- `npm run build`: gera `dist/` para revisão local, incluindo o download.
-- `npm run build:public`: bloqueado enquanto `release.json` não tiver distribuição aprovada. Não alterar esse campo sem resolver as pendências abaixo.
+- `npm run dev`: prévia em http://127.0.0.1:4180. Use a variável `PORT` para outra porta.
+- `npm run check`: valida links, âncoras e a disponibilidade anunciada do download.
+- `npm test`: verifica que o artefato público contém somente o site, sem arquivos internos ou binários locais.
+- `npm run build:public`: gera `dist/` com HTML, CSS, JS, ícones e a imagem do Asno.
+- `npm run check:archive`: opcional, confere tamanho e SHA-256 do pacote local do Asno.
 
-Identidade baseada na implementação local do danielcouto.me em `D:\dev\dcworks-site-poc`: cores, fontes de sistema, marca tipográfica, linhas finas e espaços amplos. HTML/CSS/JS estáticos, sem rastreamento, formulários remotos, fontes externas ou dependências. A demonstração de renomeação é ilustrativa e opera apenas sobre texto.
+A demonstração de renomeação é ilustrativa e opera apenas sobre texto no navegador. Não acessa arquivos, não envia dados e não usa rastreamento, fontes externas ou serviços de terceiros.
+
+## Publicação
+
+Repositório: https://github.com/daniel-couto/dcworks-dev-br.
+
+O GitHub Pages recebe apenas `dist/` pelo workflow de publicação. Os arquivos do repositório, logs, documentação interna e pacotes locais não são incluídos no site. Configuração de domínio e estado da publicação são registrados em `docs/publicacao.md`.
+
+O proprietário autorizou tornar este repositório público em 05/12/2026 caso o plano não permitisse Pages privado. A API do GitHub confirmou essa limitação.
 
 ## ASNO
 
-Nome oficial: Asno - Sanitize Names Only. Imagem copiada do projeto existente, sem geração ou modificação.
+Nome oficial: Asno - Sanitize Names Only. Imagem original do projeto. A versão demonstrada é a prévia 0.3.0. O site anuncia **download em preparação**: nenhum pacote é disponibilizado pela publicação atual.
 
-O download é uma cópia exata do ZIP WinUI 0.3.0 de 22/11/2026, não um empacotamento da instalação atualizada de 30/11. Origem: `D:\dev\asno-sanitizes-names-only\out\ASNO-0.3.0-winui-windows-x64-preview.zip`. O checksum é registrado em `release.json` e `downloads/SHA256SUMS.txt`. O ZIP é ignorado pelo Git; deve ser obtido dessa origem e verificado para reproduzir o build local.
+`release.json` e `downloads/SHA256SUMS.txt` documentam o ZIP WinUI original de 22/11/2026. O ZIP local não é versionado nem incluído no build. Ele antecede as atualizações de 30/11 no menu clássico e na interface.
 
-## Antes de publicação externa
+Antes de disponibilizar um aplicativo para download, revisar o pacote e documentação, confirmar a licença atualmente proposta, atualizar os binários e os metadados e definir um endereço público para releases. `publicApproved` não deve ser alterado sem essa revisão. A assinatura reconhecida e o menu moderno continuam adiados, conforme decisão registrada no projeto Asno; não alterar a confiança de certificados.
 
-1. Confirmar a licença: o pacote contém `LICENSE.proposed`, que declara depender de confirmação do proprietário antes de publicação externa.
-2. Revisar conteúdo e documentação do pacote para distribuição pública, inclusive referências locais. Preferir uma nova release com os ajustes de 30/11, sem certificados, estado pessoal ou ferramentas de teste.
-3. Assinatura reconhecida e menu moderno permanecem adiados conforme decisão registrada no ASNO. Não alterar confiança de certificados.
-4. Definir o domínio exato e o destino de hospedagem. Nenhum DNS ou serviço externo foi alterado. O ZIP tem cerca de 115 MiB; verificar o limite por arquivo do provedor e usar hospedagem própria para releases quando necessário.
-5. Após a revisão, atualizar os metadados, data, checksum e textos públicos; remover a indicação de revisão local e aprovar a distribuição no manifesto.
+## Verificações
 
-Repositório: https://github.com/daniel-couto/dcworks-dev-br (privado). Em 05/12/2026, o proprietário autorizou preservar este projeto no GitHub. Código e documentação são versionados; ZIPs, builds e logs locais ficam fora do Git. Nenhum deploy foi realizado.
-
-## Validação em 05/12/2026
-
-Build local e sintaxe JavaScript aprovados. Links locais e 15 âncoras conferidos. Demonstração validada para três perfis e entrada vazia. Nove verificações HTTP passaram, incluindo resposta do download, tamanho, Content-Disposition e indisponibilidade dos arquivos internos no servidor de prévia. CRC dos 586 arquivos do ZIP sem erros; SHA-256 idêntico ao manifesto original do ASNO. Bloqueio de build público conferido.
-
-Inspeção visual automatizada não concluída: o helper de navegador falhou ao iniciar com a referência antiga de diretório. Não afirmar que desktop/mobile foram observados. O servidor usado nos testes foi encerrado; execute `npm run dev` na pasta nova para abrir a prévia.
+A versão local inicial teve SHA-256 e CRC dos 586 arquivos do ZIP conferidos. Demonstração validada para três perfis e entrada vazia. As novas verificações de publicação e evidências remotas são registradas no documento de publicação.

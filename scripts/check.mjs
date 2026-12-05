@@ -5,24 +5,36 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const readJson = async path => JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
-export async function check() {
-  const html = await readFile(resolve(root, 'index.html'), 'utf8');
+export async function check({ directory = root, verifyArchive = false } = {}) {
+  const html = await readFile(resolve(directory, 'index.html'), 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   if (new Set(ids).size !== ids.length) throw new Error('Duplicate HTML IDs');
   for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (target.startsWith('#')) { if (!ids.includes(target.slice(1))) throw new Error(`Missing anchor: ${target}`); }
-    else if (!target.startsWith('https://') && target !== './') await access(resolve(root, target));
+    else if (!target.startsWith('https://') && target !== './') {
+      const asset = resolve(directory, target);
+      if (!asset.startsWith(directory + (process.platform === 'win32' ? '\\' : '/'))) throw new Error(`Asset outside site: ${target}`);
+      await access(asset);
+    }
   }
   const release = await readJson(resolve(root, 'release.json'));
-  const archive = resolve(root, 'downloads', release.file);
-  if (dirname(archive) !== resolve(root, 'downloads')) throw new Error('Invalid release path');
-  if ((await stat(archive)).size !== release.bytes) throw new Error('Release size mismatch');
-  const hash = createHash('sha256');
-  for await (const chunk of createReadStream(archive)) hash.update(chunk);
-  if (hash.digest('hex') !== release.sha256) throw new Error('Release checksum mismatch');
-  const sums = await readFile(resolve(root, 'downloads/SHA256SUMS.txt'), 'utf8');
-  if (sums.trim() !== `${release.sha256}  ${release.file}`) throw new Error('Checksum file mismatch');
-  console.log(`Verified local links, ${ids.length} anchors, release size and SHA-256 (${release.bytes} bytes).`);
+  if (!release.publicApproved && (/href="[^"#]*downloads\//.test(html) || !html.includes('Download em preparação'))) {
+    throw new Error('Unapproved release must not have public download links.');
+  }
+  if (verifyArchive) {
+    const archive = resolve(root, 'downloads', release.file);
+    if (dirname(archive) !== resolve(root, 'downloads')) throw new Error('Invalid release path');
+    if ((await stat(archive)).size !== release.bytes) throw new Error('Release size mismatch');
+    const hash = createHash('sha256');
+    for await (const chunk of createReadStream(archive)) hash.update(chunk);
+    if (hash.digest('hex') !== release.sha256) throw new Error('Release checksum mismatch');
+    const sums = await readFile(resolve(root, 'downloads/SHA256SUMS.txt'), 'utf8');
+    if (sums.trim() !== `${release.sha256}  ${release.file}`) throw new Error('Checksum file mismatch');
+    console.log('Local ASNO archive SHA-256 verified.');
+  }
+  console.log(`Verified site links, ${ids.length} anchors and release availability.`);
   return release;
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await check();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await check({verifyArchive: process.argv.includes('--archive')});
+}
