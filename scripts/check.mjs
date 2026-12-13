@@ -17,6 +17,21 @@ export async function check({ directory = root, verifyArchive = false } = {}) {
       await access(asset);
     }
   }
+  const dedicated = await readFile(resolve(directory, 'asno/index.html'), 'utf8');
+  const pageIds = [...dedicated.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  if (new Set(pageIds).size !== pageIds.length) throw new Error('Duplicate Asno page IDs');
+  for (const [, target] of dedicated.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (target.startsWith('https://')) continue;
+    if (target.startsWith('#')) {
+      if (!pageIds.includes(target.slice(1))) throw new Error(`Missing Asno anchor: ${target}`);
+      continue;
+    }
+    const [relative, anchor] = target.split('#');
+    const asset = resolve(directory, 'asno', relative);
+    if (!asset.startsWith(directory + (process.platform === 'win32' ? '\\' : '/')) && asset !== directory) throw new Error('Link outside site');
+    await access(asset);
+    if (anchor && !ids.includes(anchor)) throw new Error(`Missing home anchor: ${anchor}`);
+  }
   const release = await readJson(resolve(root, 'release.json'));
   if (!release.publicApproved && (/href="[^"#]*downloads\//.test(html) || !html.includes('Download em preparação'))) {
     throw new Error('Unapproved release must not have public download links.');

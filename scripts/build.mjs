@@ -6,7 +6,7 @@ const output = resolve(root, 'dist');
 const staging = await mkdtemp(join(root, '.site-build-'));
 try {
   // An explicit allowlist prevents local ZIPs, credentials, docs and logs from being published.
-  for (const name of ['index.html', 'styles.css', 'app.js', 'assets/favicon.svg', 'assets/asno-mark.jpg']) {
+  for (const name of ['index.html', 'asno/asno.css', 'asno/index.html', 'styles.css', 'app.js', 'assets/favicon.svg', 'assets/asno-mark.jpg']) {
     await mkdir(resolve(staging, name, '..'), {recursive: true});
     await cp(resolve(root, name), resolve(staging, name));
   }
