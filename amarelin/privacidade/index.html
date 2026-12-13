@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Política de Privacidade do Amarelin | DC Works</title><meta name="description" content="Política de Privacidade do aplicativo Amarelin."><link rel="canonical" href="https://danielcouto.dev.br/amarelin/privacidade/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../assets/legal.css"></head><body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><header class="site-header wrap"><a class="brand" href="../../" aria-label="DC Works, início"><img class="brand-mark" src="../../assets/dcworks-monogram-light.svg" width="64" height="40" alt="" aria-hidden="true"><span class="brand-text"><span class="brand-name">DC WORKS<span class="brand-dot">.</span></span><span class="brand-caption">aplicativos de Daniel Couto</span></span></a><nav aria-label="Principal"><a href="../../">Aplicativos</a></nav></header><main id="conteudo" tabindex="-1" class="wrap legal">
+<h1>Política de Privacidade do Amarelin</h1>
+<p class="updated">Vigente desde 13 de dezembro de 2026</p>
+<p>Esta política explica quais dados o aplicativo Amarelin (Windows e Android) trata, onde eles ficam e com quem são compartilhados. O Amarelin é um aplicativo gratuito, sem fins comerciais, mantido por uma pessoa física. Ele não tem servidor próprio, não exibe anúncios e não vende nem cede dados a ninguém.</p>
+<h2>1. Dados que o app trata</h2>
+<ul>
+<li><strong>Dados financeiros que você cadastra ou importa:</strong> contas, lançamentos, cartões, investimentos, contracheques, contas recorrentes, metas, comprovantes e anexos.</li>
+<li><strong>Documentos e prints importados:</strong> extratos, contracheques e prints (capturas de tela) do app do banco, em PDF ou imagem, que você escolhe no seletor de arquivos. Por padrão o reconhecimento de texto (OCR) é feito no próprio aparelho, sem enviar o documento para fora (ver item 4 para a leitura opcional pelo Claude).</li>
+<li><strong>Autorização da conta Google</strong>, se você ativar a sincronização: um token de acesso limitado à pasta do app no Drive (ver item 3).</li>
+</ul>
+<p>O app não coleta dados de localização, contatos, publicidade ou estatísticas de uso, e não tem rastreadores.</p>
+<h2>2. Onde os dados ficam</h2>
+<p>Tudo fica no seu aparelho, num banco de dados cifrado com uma chave derivada do seu PIN (AES-256). Senhas, tokens e credenciais ficam no cofre de segredos do sistema operacional. Não existe servidor do Amarelin recebendo seus dados.</p>
+<h2>3. Google Drive e dados do usuário do Google</h2>
+<p>A sincronização entre computador e celular é opcional. Quando você a ativa, o Amarelin pede à sua conta Google somente o escopo <code>https://www.googleapis.com/auth/drive.appdata</code>, que dá acesso apenas à pasta oculta e exclusiva do próprio app no seu Google Drive.</p>
+<ul>
+<li><strong>O que o app acessa:</strong> só os arquivos que ele mesmo criou nessa pasta. Ele não lê, lista nem altera seus outros arquivos do Drive, e não acessa seu e-mail, contatos ou perfil.</li>
+<li><strong>Para que usa:</strong> guardar e ler os pacotes de sincronização, que já saem do aparelho cifrados com uma chave que existe só nos seus aparelhos. O Google armazena esses arquivos, mas não consegue ler o conteúdo.</li>
+<li><strong>Com quem compartilha:</strong> ninguém. Os dados vão diretamente do seu aparelho para o seu Drive.</li>
+<li><strong>Como revogar:</strong> toque em Desconectar na tela de sincronização do app ou remova o acesso do Amarelin em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Para apagar os arquivos da pasta do app, use, no Google Drive pela web, Configurações → Gerenciar apps → Amarelin → Excluir dados de app ocultos.</li>
+</ul>
+<p>O uso e a transferência, para qualquer outro app, de informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Os dados do Google não são usados para publicidade, não são vendidos e não são usados para treinar modelos de inteligência artificial.</p>
+<h2>4. Leitura de prints pelo Claude (opcional)</h2>
+<p>Fica desligada até você ativá-la nas Configurações, ler o que é enviado e informar a sua própria chave da API da <a href="https://www.anthropic.com">Anthropic</a>, guardada no cofre do sistema. Depois disso, só quando você escolhe "Pelo Claude" ao importar um print, a imagem vai pela internet para a API da Anthropic, com o que estiver visível nela (nomes, valores, saldos, às vezes agência e conta), e volta como texto para você revisar antes de gravar. O app não guarda a imagem nem a envia para mais ninguém. O tratamento feito pela Anthropic segue a política dela para a API. Para desligar, use Desativar na mesma tela, que apaga a chave do aparelho.</p>
+<h2>5. Outros serviços consultados</h2>
+<p>Para cálculos de rendimento e projeção de preços, o app consulta índices públicos (CDI, SELIC, IPCA) no Banco Central do Brasil e no IBGE. Essas consultas não enviam dados pessoais. No Android, o reconhecimento de texto usa a biblioteca Google ML Kit, que roda no aparelho. O Amarelin não se conecta a bancos.</p>
+<h2>6. Retenção e exclusão</h2>
+<p>Os dados ficam enquanto você os mantiver. Você pode excluir lançamentos e cadastros no próprio app. Desinstalar o app remove o banco local; os arquivos de sincronização no Drive podem ser apagados como descrito no item 3. Como não há conta nem servidor do Amarelin, não existe cadastro a excluir.</p>
+<h2>7. Seus direitos (LGPD)</h2>
+<p>Como os dados ficam sob o seu controle, você exerce diretamente os direitos de acesso, correção, portabilidade e exclusão previstos na Lei Geral de Proteção de Dados (Lei 13.709/2018), pelo próprio app e pela sua conta Google.</p>
+<h2>8. Crianças</h2>
+<p>O app é destinado a maiores de 18 anos e não é direcionado a crianças.</p>
+<h2>9. Alterações e contato</h2>
+<p>Mudanças nesta política serão publicadas nesta página, com nova data de vigência. Contato: Daniel Couto (DC Works), contato@danielcouto.dev.br.</p>
+</main><footer class="site-footer wrap"><a href="../../">← Todos os aplicativos</a><span>© 2026 · Daniel Couto</span></footer></body></html>
