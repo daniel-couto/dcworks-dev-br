@@ -11,7 +11,14 @@ test('public artifact excludes local archives and internal files', async () => {
     const entries = await readdir(directory, {withFileTypes:true});
     return (await Promise.all(entries.map(entry => entry.isDirectory() ? list(join(directory,entry.name), prefix+entry.name+'/') : prefix+entry.name))).flat().sort();
   }
-  assert.deepEqual(await list(join(root,'dist')), ['.nojekyll','app.js','asno/asno.css','asno/index.html','assets/asno-mark.jpg','assets/dcworks-monogram-light.svg','assets/favicon.svg','index.html','styles.css']);
+  assert.deepEqual(await list(join(root,'dist')), ['.nojekyll','app.js','asno/asno.css','asno/documentacao/docs.css','asno/documentacao/images/01-previa.png','asno/documentacao/images/02-configuracao.png','asno/documentacao/index.html','asno/index.html','assets/asno-mark.jpg','assets/dcworks-monogram-light.svg','assets/favicon.svg','index.html','styles.css']);
+  const asno = await readFile(join(root,'dist/asno/index.html'),'utf8');
+  const docs = await readFile(join(root,'dist/asno/documentacao/index.html'),'utf8');
+  assert.match(asno, /href="documentacao\/"/);
+  assert.doesNotMatch(asno + docs, /readthedocs\.io/);
+  assert.match(docs, /id="tutorial"/);
+  assert.match(docs, /id="seguranca"/);
+  assert.match(docs, /id="disponibilidade"/);
   const html = await readFile(join(root,'dist/index.html'),'utf8');
   assert.ok(html.includes('Download em preparação'));
   assert.doesNotMatch(html, /href="[^"#]*downloads\//);
