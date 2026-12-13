@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentação do Asno — Sanitize Names Only: tutorial com capturas, perfis, prévia, segurança, recuperação, disponibilidade e contribuição.">
+  <meta name="theme-color" content="#f7fafd">
+  <link rel="canonical" href="https://danielcouto.dev.br/asno/documentacao/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../asno.css">
+  <link rel="stylesheet" href="docs.css">
+  <title>Documentação do Asno | DC Works</title>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header wrap">
+  <a class="brand" href="../../" aria-label="DC Works, início"><img class="brand-mark" src="../../assets/dcworks-monogram-light.svg" width="64" height="40" alt="" aria-hidden="true"><span class="brand-text"><span class="brand-name">DC WORKS<span class="brand-dot">.</span></span><span class="brand-caption">aplicativos de Daniel Couto</span></span></a>
+  <nav aria-label="Principal"><a href="../../">Aplicativos</a><a href="../">Sobre o Asno</a><a href="#tutorial">Tutorial</a></nav>
+</header>
+<main id="conteudo" class="wrap docs-main" tabindex="-1">
+  <div class="docs-heading">
+    <p class="eyebrow">ASNO · DOCUMENTAÇÃO · PRÉVIA 0.3.2</p>
+    <h1>Asno <span>— guia de uso</span></h1>
+    <p class="docs-lead">Stubborn by design. Safe by default. Um guia para configurar perfis, revisar alterações antes de aplicá-las e conhecer os limites da prévia para Windows x64.</p>
+    <p class="docs-alert"><strong>Distribuição em preparação:</strong> a Microsoft Store ainda não disponibiliza um instalador público certificado. Para compilar a prévia, consulte as <a href="https://github.com/daniel-couto/asno-sanitizes-names-only#compilar">instruções no repositório</a>. Comece sempre com cópias artificiais e mantenha backup independente.</p>
+  </div>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Índice da documentação">
+      <nav aria-label="Seções do guia">
+        <a href="#tutorial">Primeiro lote</a>
+        <a href="#perfis">Perfis e regras</a>
+        <a href="#previa">Prévia e execução</a>
+        <a href="#recuperacao">Histórico e restauração</a>
+        <a href="#recursos">Modos e recursos</a>
+        <a href="#funcionamento">Conflitos e duplicatas</a>
+        <a href="#seguranca">Segurança e limites</a>
+        <a href="#disponibilidade">Disponibilidade</a>
+        <a href="#contribuir">Feedback e fontes</a>
+      </nav>
+    </aside>
+    <div class="docs-content">
+      <section id="tutorial" class="docs-section" aria-labelledby="titulo-tutorial">
+        <p class="eyebrow">01 / TUTORIAL</p><h2 id="titulo-tutorial">Seu primeiro lote</h2>
+        <p>Este roteiro acompanha a interface WinUI 3 da prévia 0.3.2. As capturas foram produzidas com arquivos de demonstração; a aparência pode variar conforme o Windows.</p>
+        <h3>Prepare uma pasta de teste</h3>
+        <p>Em uma unidade fixa NTFS local, crie uma pasta com cópias descartáveis de arquivos. Por exemplo:</p>
+        <pre><code>Minhas   Anotações.txt
+Projeto - Revisão.txt
+RELATÓRIO Final!.txt</code></pre>
+        <p>Abra o Asno e use <strong>Adicionar arquivos…</strong> ou <strong>Adicionar pasta…</strong>. A opção <strong>Limpar seleção</strong> permite recomeçar. Selecionar uma pasta não significa incluir automaticamente todas as subpastas: a recursão depende do perfil.</p>
+      </section>
+      <section id="perfis" class="docs-section" aria-labelledby="titulo-perfis">
+        <p class="eyebrow">02 / CONFIGURAÇÃO</p><h2 id="titulo-perfis">Escolha e ajuste um perfil</h2>
+        <p>No campo <strong>Perfil</strong>, escolha uma configuração. <strong>Configurar perfil…</strong> abre o editor. Para o primeiro teste, mantenha a limpeza e a busca de duplicatas desativadas e concentre-se nos nomes.</p>
+        <figure><a href="images/02-configuracao.png" aria-label="Ampliar captura do editor de perfis"><img src="images/02-configuracao.png" width="1000" height="650" loading="lazy" alt="Editor Configurar perfil na aba Nomes, com opções de caixa, acentuação, cedilha, underscore, espaços e teste de nome."></a><figcaption>Editor de perfis: teste as regras antes de salvar. Clique para ampliar.</figcaption></figure>
+        <p>Na aba <strong>Nomes</strong>, ajuste caixa, acentuação, cedilha, underscores e espaços. Use <strong>Nome para testar</strong> e <strong>Testar nome e mostrar etapas</strong> para acompanhar as transformações. A cedilha possui opção independente dos demais acentos.</p>
+        <p>Na aba <strong>Regras e ordem</strong>, arraste a alça de cada regra para mudar sua posição. A ordem importa: reduzir espaços repetidos antes de convertê-los em hífens evita sequências de hífens. Uma regra posterior pode modificar o resultado da anterior.</p>
+        <p>As abas <strong>Duplicatas</strong>, <strong>Limpeza e proteção</strong> e <strong>Perfil e relatório</strong> controlam, respectivamente, a análise de conteúdo, as exceções e quarentena, e o escopo/relatório. Use <strong>Salvar revisão</strong> ou <strong>Cancelar</strong>. Perfis podem ser importados e exportados, mas revise regras importadas antes de utilizá-las.</p>
+      </section>
+      <section id="previa" class="docs-section" aria-labelledby="titulo-previa">
+        <p class="eyebrow">03 / PRÉVIA E EXECUÇÃO</p><h2 id="titulo-previa">Revise antes de aplicar</h2>
+        <p>Clique em <strong>1. Gerar prévia</strong>. Isso monta um plano; <strong>não</strong> renomeia arquivos. Compare o nome original, o nome proposto, a ação e o motivo de cada item.</p>
+        <figure><a href="images/01-previa.png" aria-label="Ampliar captura da prévia"><img src="images/01-previa.png" width="1000" height="650" loading="lazy" alt="Janela principal com nomes originais, nomes propostos, ação Renomear, motivo e controles de prévia, aplicação e histórico."></a><figcaption>Prévia com arquivos artificiais. Clique para ampliar.</figcaption></figure>
+        <p>Um perfil ilustrativo pode transformar <code>Relatório de Ação — Versão Final.pdf</code> em <code>relatorio-de-acao-versao-final.pdf</code>. O resultado efetivo depende das regras escolhidas.</p>
+        <p>Dê duplo clique em um item para examinar caminhos e etapas. Use <strong>Ver análises…</strong> para consultar resultados opcionais. Um candidato a duplicata ou um nome semelhante exige revisão; não é autorização para descartar uma cópia.</p>
+        <p><strong>Excluir itens do plano</strong> retira itens apenas do lote, sem apagar arquivos. <strong>Reincluir itens</strong> permite revê-los. Se alterar seleção ou perfil, gere uma nova prévia.</p>
+        <p>Somente depois de conferir o plano, clique em <strong>2. Aplicar plano…</strong>. Revise o diálogo e confirme em <strong>Aplicar plano revisado</strong>. Itens destinados ao descarte seguem para quarentena no fluxo suportado. Se cancelar uma operação, aguarde o encerramento seguro e consulte o histórico: cancelar não desfaz necessariamente etapas já executadas.</p>
+      </section>
+      <section id="recuperacao" class="docs-section" aria-labelledby="titulo-recuperacao">
+        <p class="eyebrow">04 / HISTÓRICO</p><h2 id="titulo-recuperacao">Relatórios e restauração</h2>
+        <p>Abra <strong>Histórico e restauração…</strong>, selecione a operação e consulte <strong>Ver relatório</strong>. O relatório legível e o diário persistente de recuperação são distintos; preserve ambos em uma investigação.</p>
+        <p>Para uma operação elegível, escolha <strong>Conferir restauração</strong>, revise os caminhos e só então confirme <strong>Restaurar estas alterações</strong>. Mudanças posteriores podem impedir a recuperação ou criar novos conflitos. Diário e quarentena não substituem backup independente.</p>
+      </section>
+      <section id="recursos" class="docs-section" aria-labelledby="titulo-recursos">
+        <p class="eyebrow">05 / MODOS DE USO</p><h2 id="titulo-recursos">Como utilizar o Asno</h2>
+        <ul>
+          <li><strong>Interface gráfica:</strong> seleção, configuração, prévia, confirmação e histórico. É o modo recomendado para começar.</li>
+          <li><strong>Explorer — menu clássico:</strong> integração opcional com perfis favoritos. Depende da instalação e da configuração de recursão.</li>
+          <li><strong>Explorer — menu moderno:</strong> em preparação para distribuição assinada e testes do pacote instalado.</li>
+          <li><strong>CLI:</strong> comandos técnicos para normalizar texto, gerar e aplicar planos aprovados e recuperar operações. A aprovação é vinculada ao digest do plano; não automatize a confirmação sem revisão.</li>
+        </ul>
+        <p>Exemplo de CLI que calcula um nome, sem renomear um arquivo:</p><pre><code>.\asno.exe normalize --name "Relatório Final.txt"</code></pre>
+        <p>Os perfis permitem caixa, acentos, cedilha, transliteração Unicode, caracteres especiais, espaços, hífens, underscores, substituições e regras ordenadas. Também existem análises opcionais de duplicatas, similaridade de nomes, limpeza com proteção, relatórios e recuperação.</p>
+      </section>
+      <section id="funcionamento" class="docs-section" aria-labelledby="titulo-funcionamento">
+        <p class="eyebrow">06 / FUNCIONAMENTO</p><h2 id="titulo-funcionamento">Colisões, duplicatas e limpeza</h2>
+        <h3>Conflitos de destino</h3>
+        <p>Uma colisão ocorre quando duas entradas receberiam o mesmo destino. A política padrão preserva entradas distintas com sufixos, que podem empregar hash curto e ser ampliados para evitar outra colisão. Pastas conflitantes possuem tratamento próprio.</p>
+        <h3>Duplicatas e semelhança</h3>
+        <p>A análise de duplicatas é opcional e configurável por escopo e extensão. Hash auxilia a selecionar candidatos; comparação byte a byte e compatibilidade de metadados participam das verificações. Mesmo nome não prova duplicidade.</p>
+        <p>Similaridade de nomes e comparadores de conteúdo são análises separadas. Um percentual indica itens a revisar, não prova identidade. Não existe comparação semântica universal para todos os formatos, e o Asno não converte documentos nem interpreta seu significado.</p>
+        <h3>Limpeza protegida</h3>
+        <p>É possível configurar extensões e substrings indesejadas, além de exceções por nomes e caminhos. As proteções prevalecem sobre a limpeza. O perfil fornecido utiliza quarentena, sem exclusão permanente ou esvaziamento automático.</p>
+      </section>
+      <section id="seguranca" class="docs-section" aria-labelledby="titulo-seguranca">
+        <p class="eyebrow">07 / SEGURANÇA</p><h2 id="titulo-seguranca">Limites da prévia e cuidados</h2>
+        <div class="docs-alert"><strong>Escopo de alteração:</strong> somente NTFS local em unidade fixa. Rede, nuvem, reparse points e diretórios case-sensitive estão fora do escopo suportado. Cada plano admite no máximo <strong>10 mil entradas</strong> e <strong>32 MiB</strong>.</div>
+        <p>O fluxo usa confirmação, diário persistente e quarentena no mesmo volume. Arquivos alterados desde a análise podem bloquear a execução. Falhas de energia, hardware e ações concorrentes não são integralmente recuperáveis por esses mecanismos.</p>
+        <p>Evite executar outro renomeador sobre a mesma seleção. Não importe certificados de teste nem altere a confiança do Windows para tentar habilitar o menu moderno. O Asno não possui integração ou endosso oficial do PowerToys/PowerRename.</p>
+        <p>Relatórios podem conter nomes e caminhos. Antes de enviar capturas ou feedback, remova informações pessoais, credenciais e dados sensíveis. Não publique diários completos em issues públicas.</p>
+      </section>
+      <section id="disponibilidade" class="docs-section" aria-labelledby="titulo-disponibilidade">
+        <p class="eyebrow">08 / DISTRIBUIÇÃO</p><h2 id="titulo-disponibilidade">Disponibilidade</h2>
+        <p>A prévia de desenvolvimento <strong>0.3.2</strong> é destinada a <strong>Windows x64</strong>. O código-fonte e as instruções de compilação estão disponíveis no GitHub. O upload de um candidato à Microsoft Store foi validado, mas isso não significa certificação nem publicação.</p>
+        <p><strong>Microsoft Store — em breve.</strong> Esta página não oferece instalador público. O núcleo utiliza C++20 e a interface WinUI 3, C# e .NET 10. O menu moderno do Explorer continua condicionado à distribuição e aos testes de instalação.</p>
+      </section>
+      <section id="contribuir" class="docs-section" aria-labelledby="titulo-contribuir">
+        <p class="eyebrow">09 / CONTRIBUIÇÃO</p><h2 id="titulo-contribuir">Feedback e código-fonte</h2>
+        <p>Para relatar problemas, informe versão, Windows, perfil, passos mínimos e resultados esperado e observado. Utilize nomes fictícios e arquivos artificiais. O canal privado para vulnerabilidades ainda está sendo definido; não publique detalhes de exploração em issues abertas.</p>
+        <p>O código próprio está sob licença MIT; dependências e identidade visual possuem avisos separados. A licença do código não concede automaticamente direitos sobre a marca.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/daniel-couto/asno-sanitizes-names-only">Código e instruções ↗</a><a class="button" href="https://github.com/daniel-couto/asno-sanitizes-names-only/issues/new/choose">Enviar feedback ↗</a></div>
+        <p class="docs-source">Conteúdo adaptado da documentação oficial versionada do Asno (prévia 0.3.2). <a href="https://github.com/daniel-couto/asno-sanitizes-names-only/tree/main/documentation">Consultar arquivos-fonte da documentação ↗</a>. Em caso de divergência após novas versões, consulte o repositório do projeto.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer wrap"><a href="../">← Página do Asno</a><a href="../../">DC Works</a><span>© 2026 · Daniel Couto</span></footer>
+</body>
+</html>
