@@ -53,3 +53,7 @@ O conteúdo de apostas observado anteriormente é compatível com uma associaç�
 ## Real Price no mostruário
 
 Em 05/12/2026, o proprietário solicitou incluir o Real Price, cujo desenvolvimento será realizado separadamente. Adicionado ao catálogo como em desenvolvimento, com disponibilidade em breve. Funcionalidades, plataforma e datas não foram presumidas; nenhum link de acesso ou download foi inventado. O catálogo passa a indicar dois aplicativos. O Asno e sua demonstração foram preservados.
+
+## Página dedicada do Asno — 13/12/2026
+
+Publicada em https://danielcouto.dev.br/asno/ com apresentação, regras e ordem, underscores, duplicatas, limpeza protegida, segurança e disponibilidade. Catálogo atualizado para fontes 0.3.2; download binário continua em preparação. Imagem sem rédea preservada. Guias no repositório público do Asno, preparados para Read the Docs. Artefato continua sem arquivos internos ou ZIPs. Links locais, âncoras, allowlist e build/teste passaram. Deploy do commit 730427c1d493da6761c381cb17b2c540bc4e1e3d concluído: https://github.com/daniel-couto/dcworks-dev-br/actions/runs/49123875774. Página e CSS confirmados por HTTPS 200. Nenhum DNS ou configuração do Pages alterado.
