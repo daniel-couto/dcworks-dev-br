@@ -7,3 +7,5 @@
 .realprice-mark{width:64px;height:64px;border-radius:14px;flex-shrink:0}.upcoming-copy .text-link{margin-top:12px}@media(max-width:700px){.realprice-mark{width:48px;height:48px}}
 
 #real-price .upcoming-copy>p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--muted);max-width:590px;margin:0}
+
+.catalog-actions{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:8px}.hero-note>.text-link{margin-bottom:18px}#wish2friends .upcoming-copy>p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--muted);max-width:590px;margin:0}

@@ -75,3 +75,12 @@ Distribuição: pacote público portátil 0.3.1 preparado na conversa do Asno em
 Pré-release de distribuição no repositório do site: tag asno-0.3.1-alpha. Ela identifica a entrega binária e não uma revisão dos fontes do aplicativo. Assets permitidos: ZIP, checksum e manifesto público original. Site, página Asno e documentação distinguem portátil 0.3.1 de fontes 0.3.2, exibem aviso experimental/backup/ausência de assinatura e mantêm Microsoft Store e menu moderno como pendentes. Nenhuma confiança de certificados ou instalação foi alterada.
 
 Pre-release publicada: https://github.com/daniel-couto/dcworks-dev-br/releases/tag/asno-0.3.1-alpha. Download remoto completo conferido: 121896718 bytes e SHA-256 idêntico ao original.
+
+
+## ASNO: âncora de download e Wish2Friends — 15/12/2026
+
+Adicionado atalho `#downloads` tanto no destaque inicial quanto na apresentação do ASNO no mostruário, preservando o link para a página explicativa e a rolagem suave existente.
+
+Wish2Friends incluído como projeto web, com domínio fornecido pelo proprietário. Descrição baseada no README e na decisão de nome ADR-0033 do projeto `daniel-couto/wishlist2friends`: listas compartilhadas, reservas discretas e acompanhamento de preços, gratuito e sem anúncios. O domínio retornou HTTP 403 à consulta automática; não foi afirmado lançamento estável ou disponibilidade Android na loja. Nenhum arquivo do projeto Wish2Friends foi alterado.
+
+Proposta vetorial de logo em `assets/wish2friends-logo.svg` e símbolo em `assets/wish2friends-mark.svg`, preservando o motivo do presente e o magenta #b4235a encontrados no projeto. O laço representa dois desejos que se encontram. A composição com o nome e a frase proposta “Desejos que aproximam” fica disponível como material para revisão; só o símbolo é usado na entrada do catálogo. A identidade não foi aplicada ao site/app externo.
