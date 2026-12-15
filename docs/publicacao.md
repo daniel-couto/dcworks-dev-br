@@ -64,3 +64,14 @@ Publicada em https://danielcouto.dev.br/asno/ com apresentação, regras e ordem
 Solicitação do proprietário: substituir o aviso em desenvolvimento pela apresentação do aplicativo Android em teste fechado. Conteúdo baseado no convite fornecido e no README/ficha de loja do projeto Real Price. Página própria em `/realprice/`, com porcentagem do orçamento, horas de trabalho, câmera, código de barras e NFC-e descritos conforme as limitações documentadas. Ícone e duas capturas copiadas dos materiais da loja, sem modificar o projeto do aplicativo.
 
 Links de participação fornecidos pelo proprietário: grupo `https://groups.google.com/g/testadores-realprice` e inscrição `https://play.google.com/apps/testing/br.dev.danielcouto.realprice`. A página orienta usar a mesma conta Google e manter a participação por 14 dias. Não anuncia lançamento público, iOS ou download direto de APK. Capturas contêm valores e produto ilustrativos. A política de privacidade existente foi preservada.
+
+
+## ASNO portátil alpha — 15/12/2026
+
+O proprietário autorizou disponibilizar o aplicativo para testes da comunidade, com aviso alpha/beta. Escolhido o rótulo prévia alpha. Conferidos os fontes públicos 0.3.2, licença MIT e ausência de releases binárias no repositório do app.
+
+Distribuição: pacote público portátil 0.3.1 preparado na conversa do Asno em 05/12, conforme DISTRIBUICAO_PUBLICA_0.3.1.md. SHA-256 a8663468d762a437a8bf2bc6140d0319d9a868da4983f61d1616dfc19bdeaa94, 121896718 bytes, 579 arquivos; CRC e todos os hashes internos conferidos novamente. Sem certificados, MSIX de teste ou LICENSE.proposed. ZIP preservado sem recompactar.
+
+Pré-release de distribuição no repositório do site: tag asno-0.3.1-alpha. Ela identifica a entrega binária e não uma revisão dos fontes do aplicativo. Assets permitidos: ZIP, checksum e manifesto público original. Site, página Asno e documentação distinguem portátil 0.3.1 de fontes 0.3.2, exibem aviso experimental/backup/ausência de assinatura e mantêm Microsoft Store e menu moderno como pendentes. Nenhuma confiança de certificados ou instalação foi alterada.
+
+Pre-release publicada: https://github.com/daniel-couto/dcworks-dev-br/releases/tag/asno-0.3.1-alpha. Download remoto completo conferido: 121896718 bytes e SHA-256 idêntico ao original.

@@ -4,3 +4,5 @@
 .hero-actions{margin-block:22px 12px}.store-soon{border-style:dashed;color:var(--muted);background:var(--wash);cursor:default}.store-note{font-size:13px;line-height:1.7;color:var(--muted);max-width:520px}
 
 .asno-docs-callout{border-top:1px solid var(--line);padding-block:45px 62px}.asno-docs-callout>p:not(.eyebrow){font-size:14px;line-height:1.85;color:var(--muted);max-width:720px}.asno-docs-callout .actions{margin-top:24px}
+
+.asno-alpha-note{padding:17px 20px;border:1px solid #c9d9e6;border-left:3px solid var(--blue);border-radius:4px;background:var(--wash);font-size:13px;line-height:1.8;max-width:760px}.guide .detail-content pre{font-size:12px}

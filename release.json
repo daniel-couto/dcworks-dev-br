@@ -1,9 +1,15 @@
 {
-  "version": "0.3.0",
-  "packagedAt": "2026-11-22",
-  "bytes": 121043315,
-  "notes": "Original WinUI preview. Predates installed updates from 2026-11-30. Proposed license awaits confirmation.",
-  "file": "ASNO-0.3.0-winui-windows-x64-preview.zip",
-  "publicApproved": false,
-  "sha256": "ea1ea080fd98107702308fd696525fa3c42fe97ba2041730ef20a7a811d30633"
+  "version": "0.3.1",
+  "sourceVersion": "0.3.2",
+  "packagedAt": "2026-12-05",
+  "bytes": 121896718,
+  "file": "ASNO-0.3.1-winui-windows-x64-preview.zip",
+  "publicApproved": true,
+  "channel": "alpha",
+  "productionSigned": false,
+  "sha256": "a8663468d762a437a8bf2bc6140d0319d9a868da4983f61d1616dfc19bdeaa94",
+  "downloadUrl": "https://github.com/daniel-couto/dcworks-dev-br/releases/download/asno-0.3.1-alpha/ASNO-0.3.1-winui-windows-x64-preview.zip",
+  "checksumUrl": "https://github.com/daniel-couto/dcworks-dev-br/releases/download/asno-0.3.1-alpha/ASNO-0.3.1-winui-windows-x64-preview.zip.sha256",
+  "releaseUrl": "https://github.com/daniel-couto/dcworks-dev-br/releases/tag/asno-0.3.1-alpha",
+  "sourceUrl": "https://github.com/daniel-couto/asno-sanitizes-names-only"
 }

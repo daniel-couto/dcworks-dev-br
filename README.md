@@ -24,11 +24,11 @@ O proprietário autorizou tornar este repositório público em 05/12/2026 caso o
 
 ## ASNO
 
-Nome oficial: Asno - Sanitize Names Only. Imagem original do projeto. A versão demonstrada é a prévia 0.3.0. O site anuncia **download em preparação**: nenhum pacote é disponibilizado pela publicação atual.
+Asno - Sanitize Names Only tem download portátil **0.3.1 alpha** em GitHub Releases deste repositório, com checksum e avisos experimentais no site. Os fontes atuais do aplicativo estão na **0.3.2** em `daniel-couto/asno-sanitizes-names-only`; a tag de distribuição deste site não é uma tag dos fontes do aplicativo.
 
-`release.json` e `downloads/SHA256SUMS.txt` documentam o ZIP WinUI original de 22/11/2026. O ZIP local não é versionado nem incluído no build. Ele antecede as atualizações de 30/11 no menu clássico e na interface.
+Somente os três artefatos públicos preparados no projeto Asno foram enviados à pré-release: ZIP, checksum e metadados. O pacote não foi recompacotado. Licença do código próprio MIT, avisos separados para dependências e identidade visual. Não distribuir a pasta `out/` inteira.
 
-Antes de disponibilizar um aplicativo para download, revisar o pacote e documentação, confirmar a licença atualmente proposta, atualizar os binários e os metadados e definir um endereço público para releases. `publicApproved` não deve ser alterado sem essa revisão. A assinatura reconhecida e o menu moderno continuam adiados, conforme decisão registrada no projeto Asno; não alterar a confiança de certificados.
+`release.json` descreve o download; o ZIP local continua ignorado pelo Git e excluído de `dist/`. O site aponta aos assets de Releases. Assinatura de produção, Microsoft Store e menu moderno continuam pendentes. Não importar certificados nem desativar proteções.
 
 ## Verificações
 

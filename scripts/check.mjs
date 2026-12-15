@@ -12,9 +12,15 @@ export async function check({ directory = root, verifyArchive = false } = {}) {
   for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (target.startsWith('#')) { if (!ids.includes(target.slice(1))) throw new Error(`Missing anchor: ${target}`); }
     else if (!target.startsWith('https://') && target !== './') {
-      const asset = resolve(directory, target);
+      const [relative, anchor] = target.split('#');
+      const asset = resolve(directory, relative);
       if (!asset.startsWith(directory + (process.platform === 'win32' ? '\\' : '/'))) throw new Error(`Asset outside site: ${target}`);
       await access(asset);
+      if (anchor) {
+        const page = (await stat(asset)).isDirectory() ? resolve(asset, 'index.html') : asset;
+        const content = await readFile(page, 'utf8');
+        if (!content.includes(`id="${anchor}"`)) throw new Error('Missing linked page anchor: ' + target);
+      }
     }
   }
   const dedicated = await readFile(resolve(directory, 'asno/index.html'), 'utf8');
@@ -63,7 +69,15 @@ export async function check({ directory = root, verifyArchive = false } = {}) {
     if (anchor && !ids.includes(anchor)) throw new Error('Missing home anchor: ' + anchor);
   }
   const release = await readJson(resolve(root, 'release.json'));
-  if (!release.publicApproved && (/href="[^"#]*downloads\//.test(html) || !html.includes('Download em preparação'))) {
+  if (release.publicApproved) {
+    const expectedBase = 'https://github.com/daniel-couto/dcworks-dev-br/releases/download/asno-0.3.1-alpha/';
+    if (release.downloadUrl !== expectedBase + release.file || release.checksumUrl !== release.downloadUrl + '.sha256') throw new Error('Unexpected public release URLs');
+    for (const page of [html, dedicated]) {
+      if (!page.includes(`href="${release.downloadUrl}"`) || !page.includes(`href="${release.checksumUrl}"`)) throw new Error('Public release links missing');
+      if (!/alpha/i.test(page) || !page.includes('Sem assinatura de produção') && !page.includes('sem assinatura de produção')) throw new Error('Experimental release warnings missing');
+      if (/href="[^"#]*downloads\//.test(page)) throw new Error('Local archive must not be linked publicly');
+    }
+  } else if (/href="[^"#]*downloads\//.test(html)) {
     throw new Error('Unapproved release must not have public download links.');
   }
   if (verifyArchive) {

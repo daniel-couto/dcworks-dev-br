@@ -20,7 +20,13 @@ test('public artifact excludes local archives and internal files', async () => {
   assert.match(docs, /id="seguranca"/);
   assert.match(docs, /id="disponibilidade"/);
   const html = await readFile(join(root,'dist/index.html'),'utf8');
-  assert.ok(html.includes('Download em preparação'));
+  const release = JSON.parse(await readFile(join(root,'release.json'),'utf8'));
+  assert.equal(release.publicApproved, true);
+  assert.match(html, /Versão experimental/);
+  assert.ok(html.includes(release.downloadUrl));
+  assert.ok(asno.includes(release.checksumUrl));
+  assert.match(asno, /fontes públicos são|fontes públicos atuais são/);
+  assert.match(asno, /0\.3\.2/);
   assert.doesNotMatch(html, /href="[^"#]*downloads\//);
   assert.doesNotMatch(html, /prévia local|D:\\dev|LICENSE.proposed/);
 });
