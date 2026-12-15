@@ -47,6 +47,21 @@ export async function check({ directory = root, verifyArchive = false } = {}) {
     await access(asset);
   }
   if (/readthedocs\.io/.test(dedicated + documentation)) throw new Error('External documentation link unexpectedly present');
+  const realprice = await readFile(resolve(directory, 'realprice/index.html'), 'utf8');
+  const rpIds = [...realprice.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  if (new Set(rpIds).size !== rpIds.length) throw new Error('Duplicate Real Price IDs');
+  for (const [, target] of realprice.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (target.startsWith('https://')) continue;
+    if (target.startsWith('#')) {
+      if (!rpIds.includes(target.slice(1))) throw new Error('Missing Real Price anchor: ' + target);
+      continue;
+    }
+    const [relative, anchor] = target.split('#');
+    const asset = resolve(directory, 'realprice', relative);
+    if (asset !== directory && !asset.startsWith(directory + (process.platform === 'win32' ? '\\' : '/'))) throw new Error('Real Price link outside site');
+    await access(asset);
+    if (anchor && !ids.includes(anchor)) throw new Error('Missing home anchor: ' + anchor);
+  }
   const release = await readJson(resolve(root, 'release.json'));
   if (!release.publicApproved && (/href="[^"#]*downloads\//.test(html) || !html.includes('Download em preparação'))) {
     throw new Error('Unapproved release must not have public download links.');

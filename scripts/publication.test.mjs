@@ -11,7 +11,7 @@ test('public artifact excludes local archives and internal files', async () => {
     const entries = await readdir(directory, {withFileTypes:true});
     return (await Promise.all(entries.map(entry => entry.isDirectory() ? list(join(directory,entry.name), prefix+entry.name+'/') : prefix+entry.name))).flat().sort();
   }
-  assert.deepEqual(await list(join(root,'dist')), ['.nojekyll','amarelin/privacidade/index.html','app.js','asno/asno.css','asno/documentacao/docs.css','asno/documentacao/images/01-previa.png','asno/documentacao/images/02-configuracao.png','asno/documentacao/index.html','asno/index.html','assets/asno-mark.jpg','assets/dcworks-monogram-light.svg','assets/favicon.svg','assets/legal.css','index.html','realprice/privacidade/index.html','styles.css']);
+  assert.deepEqual(await list(join(root,'dist')), ['.nojekyll','amarelin/privacidade/index.html','app.js','asno/asno.css','asno/documentacao/docs.css','asno/documentacao/images/01-previa.png','asno/documentacao/images/02-configuracao.png','asno/documentacao/index.html','asno/index.html','assets/asno-mark.jpg','assets/dcworks-monogram-light.svg','assets/favicon.svg','assets/legal.css','index.html','realprice/images/icon.png','realprice/images/produto.png','realprice/images/resultado.png','realprice/index.html','realprice/privacidade/index.html','realprice/realprice.css','styles.css']);
   const asno = await readFile(join(root,'dist/asno/index.html'),'utf8');
   const docs = await readFile(join(root,'dist/asno/documentacao/index.html'),'utf8');
   assert.match(asno, /href="documentacao\/"/);

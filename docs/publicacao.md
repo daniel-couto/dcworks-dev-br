@@ -57,3 +57,10 @@ Em 05/12/2026, o proprietário solicitou incluir o Real Price, cujo desenvolvime
 ## Página dedicada do Asno — 13/12/2026
 
 Publicada em https://danielcouto.dev.br/asno/ com apresentação, regras e ordem, underscores, duplicatas, limpeza protegida, segurança e disponibilidade. Catálogo atualizado para fontes 0.3.2; download binário continua em preparação. Imagem sem rédea preservada. Guias no repositório público do Asno, preparados para Read the Docs. Artefato continua sem arquivos internos ou ZIPs. Links locais, âncoras, allowlist e build/teste passaram. Deploy do commit 730427c1d493da6761c381cb17b2c540bc4e1e3d concluído: https://github.com/daniel-couto/dcworks-dev-br/actions/runs/49123875774. Página e CSS confirmados por HTTPS 200. Nenhum DNS ou configuração do Pages alterado.
+
+
+## Real Price em teste fechado — 15/12/2026
+
+Solicitação do proprietário: substituir o aviso em desenvolvimento pela apresentação do aplicativo Android em teste fechado. Conteúdo baseado no convite fornecido e no README/ficha de loja do projeto Real Price. Página própria em `/realprice/`, com porcentagem do orçamento, horas de trabalho, câmera, código de barras e NFC-e descritos conforme as limitações documentadas. Ícone e duas capturas copiadas dos materiais da loja, sem modificar o projeto do aplicativo.
+
+Links de participação fornecidos pelo proprietário: grupo `https://groups.google.com/g/testadores-realprice` e inscrição `https://play.google.com/apps/testing/br.dev.danielcouto.realprice`. A página orienta usar a mesma conta Google e manter a participação por 14 dias. Não anuncia lançamento público, iOS ou download direto de APK. Capturas contêm valores e produto ilustrativos. A política de privacidade existente foi preservada.

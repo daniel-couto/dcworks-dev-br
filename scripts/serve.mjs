@@ -3,15 +3,15 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { root } from './check.mjs';
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.zip':'application/zip'};
-const allowed = new Set(['index.html','asno/index.html','asno/asno.css','styles.css','app.js']);
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.zip':'application/zip'};
+const allowed = new Set(['index.html','asno/index.html','asno/asno.css','realprice/index.html','realprice/realprice.css','realprice/privacidade/index.html','styles.css','app.js']);
 const server = createServer(async (request,response) => {
   if (!['GET','HEAD'].includes(request.method)) {response.writeHead(405, {Allow:'GET, HEAD'}).end(); return;}
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname === '/asno/' || pathname === '/asno' ? 'asno/index.html' : pathname.slice(1);
+    const relative = pathname === '/' ? 'index.html' : pathname === '/asno/' || pathname === '/asno' ? 'asno/index.html' : pathname === '/realprice/' || pathname === '/realprice' ? 'realprice/index.html' : pathname === '/realprice/privacidade/' ? 'realprice/privacidade/index.html' : pathname.slice(1);
     const path = resolve(root, relative);
-    if (!path.startsWith(root + sep) || (!allowed.has(relative) && !['assets/','downloads/'].some(prefix => relative.startsWith(prefix)))) {response.writeHead(404).end();return;}
+    if (!path.startsWith(root + sep) || (!allowed.has(relative) && !['assets/','downloads/','realprice/images/'].some(prefix => relative.startsWith(prefix)))) {response.writeHead(404).end();return;}
     const info = await stat(path);
     if (!info.isFile()) {response.writeHead(404).end();return;}
     const headers = {'Content-Type':types[extname(path)] || 'application/octet-stream','Content-Length':info.size,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
